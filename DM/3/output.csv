@@ -1,0 +1,21 @@
+Player,Opening,T-weight,D-weight
+Carlsen,Caro-Kann Defense,0.08,-0.08
+Carlsen,English Opening,0.12,0
+Carlsen,French Defense,0.12,0
+Carlsen,Grünfeld Defense,0,-0.08
+Carlsen,King's Indian Defense,0.08,0.04
+Carlsen,Nimzo-Indian Defense,0.12,0
+Carlsen,Queen's Gambit,0.08,0
+Carlsen,Ruy Lopez,0.08,-0.04
+Carlsen,Scandinavian Defense,0.16,0.08
+Carlsen,Sicilian Defense,0.16,0.08
+Vishy,Caro-Kann Defense,0.16,0.08
+Vishy,English Opening,0.12,0
+Vishy,French Defense,0.12,0
+Vishy,Grünfeld Defense,0.08,0.08
+Vishy,King's Indian Defense,0.04,-0.04
+Vishy,Nimzo-Indian Defense,0.12,0
+Vishy,Queen's Gambit,0.08,0
+Vishy,Ruy Lopez,0.12,0.04
+Vishy,Scandinavian Defense,0.08,-0.08
+Vishy,Sicilian Defense,0.08,-0.08

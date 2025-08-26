@@ -1,9 +1,8 @@
-#include <iostream>
+//OLAP
+
+#include <bits/stdc++.h>
 #include <fstream>
 #include <sstream>
-#include <vector>
-#include <string>
-#include <map>
 
 using namespace std;
 
@@ -24,7 +23,7 @@ vector<Record> readCSV(const string& filename) {
     }
 
     string line;
-    getline(file, line);  // Skip header
+    getline(file, line);  // skip header
 
     while (getline(file, line)) {
         stringstream ss(line);
@@ -34,25 +33,15 @@ vector<Record> readCSV(const string& filename) {
         string subject, student;
         int mse, ese;
 
-        // Semester
         getline(ss, token, ',');
         semester = stoi(token);
-
-        // Subject
         getline(ss, subject, ',');
-
-        // Student
         getline(ss, student, ',');
-
-        // MSE
         getline(ss, token, ',');
         mse = stoi(token);
-
-        // ESE
         getline(ss, token, ',');
         ese = stoi(token);
 
-        // Create two records (MSE and ESE separately)
         data.push_back({student, semester, subject, "MSE", mse});
         data.push_back({student, semester, subject, "ESE", ese});
     }
@@ -62,12 +51,10 @@ vector<Record> readCSV(const string& filename) {
 
 void rollUpBySemester(const vector<Record>& data) {
     map<int, int> semesterMarks;
-    for (const auto& rec : data) {
-        semesterMarks[rec.semester] += rec.marks;
-    }
+    for (const auto& rec : data) semesterMarks[rec.semester] += rec.marks;
     cout << "Roll-up by semester (Total marks):\n";
-    for (const auto& [semester, totalMarks] : semesterMarks) {
-        cout << "Semester " << semester << ": " << totalMarks << endl;
+    for (const auto& [sem, tot] : semesterMarks) {
+        cout << "Semester " << sem << ": " << tot << endl;
     }
     cout << endl;
 }
@@ -105,62 +92,73 @@ void dice(const vector<Record>& data, int semester, const string& subject) {
     cout << endl;
 }
 
-int main() {
-    string filename = "data.csv";  // use your CSV filename
-    vector<Record> data = readCSV(filename);
+void pivot(const vector<Record>& data, int semester) {
+    map<string, map<string, int>> table;
+    vector<string> exams = {"MSE", "ESE"};
 
+    for (const auto& rec : data) {
+        if (rec.semester == semester) {
+            table[rec.subject][rec.exam] += rec.marks;
+        }
+    }
+
+    cout << "Pivot for Semester " << semester << " (Subject vs Exam):\n";
+    cout << "Subject\t";
+    for (auto& e : exams) cout << e << "\t";
+    cout << endl;
+
+    for (auto& [sub, examMarks] : table) {
+        cout << sub << "\t";
+        for (auto& e : exams) {
+            cout << examMarks[e] << "\t";
+        }
+        cout << endl;
+    }
+    cout << endl;
+}
+
+int main() {
+    string filename = "data.csv";
+    vector<Record> data = readCSV(filename);
     if (data.empty()) {
         cout << "No data loaded." << endl;
         return 1;
     }
 
     int choice = 0;
-    while (choice != 5) {
+    while (choice != 6) {
         cout << "Choose an operation to perform:\n";
         cout << "1. Roll-up by Semester\n";
         cout << "2. Drill-down by Semester\n";
         cout << "3. Slice by Semester\n";
         cout << "4. Dice by Semester and Subject\n";
-        cout << "5. Exit\n";
-        cout << "Enter your choice (1-5): ";
+        cout << "5. Pivot by Semester\n";
+        cout << "6. Exit\n";
+        cout << "Enter your choice (1-6): ";
         cin >> choice;
 
         switch (choice) {
-            case 1: {
-                rollUpBySemester(data);
-                break;
-            }
+            case 1: rollUpBySemester(data); break;
             case 2: {
-                int semester;
-                cout << "Enter the semester number to drill down (1-8): ";
-                cin >> semester;
-                drillDownSemester(data, semester);
-                break;
+                int sem; cout << "Enter semester: "; cin >> sem;
+                drillDownSemester(data, sem); break;
             }
             case 3: {
-                int semester;
-                cout << "Enter the semester number to slice (1-8): ";
-                cin >> semester;
-                sliceBySemester(data, semester);
-                break;
+                int sem; cout << "Enter semester: "; cin >> sem;
+                sliceBySemester(data, sem); break;
             }
             case 4: {
-                int semester;
-                string subject;
-                cout << "Enter the semester number (1-8): ";
-                cin >> semester;
-                cout << "Enter the subject name: ";
-                cin.ignore();
-                getline(cin, subject);
-                dice(data, semester, subject);
-                break;
+                int sem; string sub;
+                cout << "Enter semester: "; cin >> sem;
+                cout << "Enter subject: "; cin.ignore(); getline(cin, sub);
+                dice(data, sem, sub); break;
             }
-            case 5:
-                cout << "Exiting the program.\n";
-                break;
-            default:
-                cout << "Invalid choice, please try again.\n";
-                break;
+            case 5: {
+                int sem; cout << "Enter semester: "; cin >> sem;
+                pivot(data, sem); break;
+            }
+            case 6: cout << "Exiting...\n"; break;
+            default: cout << "Invalid choice.\n"; break;
         }
     }
 
