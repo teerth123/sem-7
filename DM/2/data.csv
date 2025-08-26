@@ -1,0 +1,81 @@
+Semester,Subject,Student,MSE,ESE
+1,Mathematics-I,A,24,42
+1,Mathematics-I,B,19,38
+1,Programming in C,A,26,45
+1,Programming in C,B,20,40
+1,Digital Logic Design,A,22,41
+1,Digital Logic Design,B,18,35
+1,Engineering Physics,A,23,39
+1,Engineering Physics,B,17,33
+1,Communication Skills,A,27,46
+1,Communication Skills,B,21,37
+2,Mathematics-II,A,25,44
+2,Mathematics-II,B,20,39
+2,Data Structures,A,26,47
+2,Data Structures,B,19,38
+2,Computer Organization,A,24,42
+2,Computer Organization,B,18,35
+2,Discrete Mathematics,A,23,40
+2,Discrete Mathematics,B,20,36
+2,Environmental Studies,A,22,41
+2,Environmental Studies,B,17,34
+3,Mathematics-III,A,24,43
+3,Mathematics-III,B,19,37
+3,Object Oriented Programming (C++/Java),A,27,48
+3,Object Oriented Programming (C++/Java),B,21,38
+3,Database Management Systems,A,25,45
+3,Database Management Systems,B,20,39
+3,Computer Networks,A,26,46
+3,Computer Networks,B,18,36
+3,Operating Systems,A,24,42
+3,Operating Systems,B,19,35
+4,Design and Analysis of Algorithms,A,25,44
+4,Design and Analysis of Algorithms,B,20,38
+4,Software Engineering,A,23,41
+4,Software Engineering,B,18,35
+4,Theory of Computation,A,24,43
+4,Theory of Computation,B,19,36
+4,Computer Graphics,A,22,40
+4,Computer Graphics,B,17,34
+4,Microprocessors,A,26,45
+4,Microprocessors,B,20,39
+5,Compiler Design,A,23,42
+5,Compiler Design,B,18,35
+5,Artificial Intelligence,A,27,48
+5,Artificial Intelligence,B,21,40
+5,Web Technologies,A,25,44
+5,Web Technologies,B,20,38
+5,Big Data Analytics,A,24,43
+5,Big Data Analytics,B,19,37
+5,Advanced DBMS,A,26,46
+5,Advanced DBMS,B,20,39
+6,Machine Learning,A,27,49
+6,Machine Learning,B,21,40
+6,Cloud Computing,A,25,44
+6,Cloud Computing,B,19,36
+6,Data Mining,A,26,45
+6,Data Mining,B,20,37
+6,Cyber Security,A,24,42
+6,Cyber Security,B,18,35
+6,Internet of Things (IoT),A,23,41
+6,Internet of Things (IoT),B,17,33
+7,Deep Learning,A,26,47
+7,Deep Learning,B,20,38
+7,Natural Language Processing,A,25,45
+7,Natural Language Processing,B,19,37
+7,Blockchain Technology,A,24,43
+7,Blockchain Technology,B,18,35
+7,Human Computer Interaction,A,22,40
+7,Human Computer Interaction,B,17,34
+7,Mobile Application Development,A,23,41
+7,Mobile Application Development,B,19,36
+8,High Performance Computing,A,24,42
+8,High Performance Computing,B,19,36
+8,Distributed Systems,A,26,47
+8,Distributed Systems,B,20,39
+8,Information Retrieval,A,25,44
+8,Information Retrieval,B,18,35
+8,Data Science and Analytics,A,27,49
+8,Data Science and Analytics,B,21,40
+8,Project Work,A,28,50
+8,Project Work,B,22,45
